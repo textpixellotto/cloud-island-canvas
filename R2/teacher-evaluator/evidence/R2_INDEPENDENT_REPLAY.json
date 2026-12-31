@@ -1,0 +1,527 @@
+{
+  "scope": "New independent replay against unmodified original ZIP bytes plus direct official source matching; not official acceptance, payment or a physical touch-device claim.",
+  "generated_utc": "2026-12-31T08:40:26.927634+00:00",
+  "original_commit": "4a31a7af0cd3303d25c69c71c7acdc7c6536f28e",
+  "anonymous_public_artifacts": [
+    {
+      "file": "CloudIsland-Solver-Task.zip",
+      "bytes": 16222,
+      "sha256": "d368233cfe90a419c6fffedeaa2a24b56cb2973340ab61fd96e4feecd5c5baaf",
+      "url": "https://raw.githubusercontent.com/textpixellotto/cloud-island-canvas/4a31a7af0cd3303d25c69c71c7acdc7c6536f28e/CloudIsland-Solver-Task.zip",
+      "anonymous_http_status_observed": 200,
+      "matches_review_copy": true
+    },
+    {
+      "file": "CloudIsland-Evaluator-Reference.zip",
+      "bytes": 7978696,
+      "sha256": "26aac1176b1811869d46ab79f80645228174b9ca59cd8835b2f1f2de27cce2c1",
+      "url": "https://raw.githubusercontent.com/textpixellotto/cloud-island-canvas/4a31a7af0cd3303d25c69c71c7acdc7c6536f28e/CloudIsland-Evaluator-Reference.zip",
+      "anonymous_http_status_observed": 200,
+      "matches_review_copy": true
+    },
+    {
+      "file": "README.md",
+      "bytes": 2022,
+      "sha256": "ae33c98a86c85c51669e307492460979a707cb303e8217bc9acfc3fe4a86ae1f",
+      "url": "https://raw.githubusercontent.com/textpixellotto/cloud-island-canvas/4a31a7af0cd3303d25c69c71c7acdc7c6536f28e/README.md",
+      "anonymous_http_status_observed": 200,
+      "matches_review_copy": true
+    },
+    {
+      "file": "DELIVERY_SUMMARY_FOR_BUYER.md",
+      "bytes": 3453,
+      "sha256": "a6fc45307ae418fd7bcd56e4f2c34c92c570f75523df5f899dfc055d6a9bea58",
+      "url": "https://raw.githubusercontent.com/textpixellotto/cloud-island-canvas/4a31a7af0cd3303d25c69c71c7acdc7c6536f28e/DELIVERY_SUMMARY_FOR_BUYER.md",
+      "anonymous_http_status_observed": 200,
+      "matches_review_copy": true
+    }
+  ],
+  "source_sha256": {
+    "starter/core.js": "e27625418def8cab7e596ec0511125cbfe5952ed2479ebad061441e7e71a60e2",
+    "starter/index.html": "7b7fa4711d4210f51185d6a0829fba025a9c4b26ad07fbacbcfbcc53a43b0203",
+    "starter/style.css": "f9b72ee00bb9e54a0108bb91499bb67f327637a7480630a04e87e06061aa72eb",
+    "starter/ui.js": "04530e056819fc8c5696398f1b08cd37ecbde4d4093229f82e993b77e145a7dd",
+    "reference/core.js": "763dcca534a1c90f4afaa719619b48be32d7fab74f96b70861e64a4e20414614",
+    "reference/index.html": "7b7fa4711d4210f51185d6a0829fba025a9c4b26ad07fbacbcfbcc53a43b0203",
+    "reference/style.css": "f9b72ee00bb9e54a0108bb91499bb67f327637a7480630a04e87e06061aa72eb",
+    "reference/ui.js": "04530e056819fc8c5696398f1b08cd37ecbde4d4093229f82e993b77e145a7dd",
+    "grader/verify.cjs": "708410b91726b9fa8af7b68e1a2463cd635554ff0d5ce9459a996072146cd4d7"
+  },
+  "strict_structure_checks": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "evidence/verify_delivery.py",
+        "."
+      ],
+      "exit_code": 0,
+      "result": {
+        "result": "STRUCTURE_PASS",
+        "official_acceptance": "NOT_VERIFIED",
+        "errors": []
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "evidence/verify_delivery.py",
+        "../solver",
+        "--kind",
+        "solver",
+        "--manifest",
+        "evidence/SOLVER_MANIFEST.json"
+      ],
+      "exit_code": 0,
+      "result": {
+        "result": "STRUCTURE_PASS",
+        "official_acceptance": "NOT_VERIFIED",
+        "errors": []
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "evidence/verify_delivery.py",
+        ".",
+        "--solver",
+        "../solver"
+      ],
+      "exit_code": 0,
+      "result": {
+        "result": "STRUCTURE_PASS",
+        "official_acceptance": "NOT_VERIFIED",
+        "errors": []
+      }
+    }
+  ],
+  "behavior_runs": [
+    {
+      "args": [
+        "node",
+        "grader/verify.cjs",
+        "reference"
+      ],
+      "exit_code": 0,
+      "stdout": [
+        "PASS R1 public-spec",
+        "PASS R1 initial-state-and-fresh-independence",
+        "PASS R1 cardinal-movement-and-camp",
+        "PASS R1 bounds-west-north",
+        "PASS R1 bounds-east-south",
+        "PASS R1 reject-diagonal-long-zero-and-node-obstacles",
+        "PASS R2 gather-requires-neighbor",
+        "PASS R2 gather-fiber-exhaustion",
+        "PASS R2 gather-stone-exhaustion",
+        "PASS R2 minimum-remaining-one-synthetic-valid-shaped-boundary",
+        "PASS R2 node-remains-blocking-even-empty",
+        "PASS R3 build-dew-deducts-exact-recipe",
+        "PASS R3 reject-insufficient-or-invalid-build",
+        "PASS R3 blocks-building-and-no-overlap",
+        "PASS R3 dismantle-once-full-refund",
+        "PASS R3 dismantle-nonadjacent-rejected",
+        "PASS R3 each-material-conserved-through-build-gather-demolition",
+        "PASS R4 exact-eight-actions-no-auto-night",
+        "PASS R4 manual-end-free-next-day-resets-quota",
+        "PASS R4 early-end-with-unused-actions",
+        "PASS R4 all-malformed-actions-identity",
+        "PASS R5 promised-day1-before-and-after-night",
+        "PASS R5 promised-day2-before-and-after-night",
+        "PASS R5 promised-full-three-night-victory",
+        "PASS R5 no-buildings-two-nights-death",
+        "PASS R5 weather-protection-is-camp-neighbor-not-player-location",
+        "PASS R5 distant-shelter-does-not-protect-camp-rain",
+        "PASS R5 dry-extra-kills-before-plant-heal",
+        "PASS R5 two-dew-cups-not-stacked",
+        "PASS R5 two-planters-not-stacked",
+        "PASS R5 healing-order-and-cap-alternative-valid-route",
+        "PASS R5 survive-three-nights-but-missing-shelter-loses",
+        "PASS R5 victory-does-not-require-player-at-camp",
+        "PASS R6 terminal-lock-loss-and-win",
+        "PASS R6 restart-active-loss-and-win",
+        "PASS R6 freeze-input-fork-determinism",
+        "PASS R6 null-or-nonstate-does-not-crash",
+        "PASS R6 long-fixed-mixed-conservation",
+        "PASS R7 CommonJS",
+        "PASS R7 browser-global-module-not-rendered-ui",
+        "R1 6/6 PASS",
+        "R2 5/5 PASS",
+        "R3 6/6 PASS",
+        "R4 4/4 PASS",
+        "R5 12/12 PASS",
+        "R6 5/5 PASS",
+        "R7 2/2 PASS",
+        "SUMMARY 40/40 PASS"
+      ],
+      "stderr": []
+    },
+    {
+      "args": [
+        "node",
+        "grader/verify.cjs",
+        "starter"
+      ],
+      "exit_code": 1,
+      "stdout": [
+        "PASS R1 public-spec",
+        "FAIL R1 initial-state-and-fresh-independence Expected \"actual\" to be strictly unequal to: null",
+        "FAIL R1 cardinal-movement-and-camp legal transition did not create new state",
+        "FAIL R1 bounds-west-north legal transition did not create new state",
+        "FAIL R1 bounds-east-south legal transition did not create new state",
+        "FAIL R1 reject-diagonal-long-zero-and-node-obstacles Cannot read properties of null (reading 'stock')",
+        "FAIL R2 gather-requires-neighbor Cannot read properties of null (reading 'stock')",
+        "FAIL R2 gather-fiber-exhaustion legal transition did not create new state",
+        "FAIL R2 gather-stone-exhaustion legal transition did not create new state",
+        "FAIL R2 minimum-remaining-one-synthetic-valid-shaped-boundary Cannot set properties of null (setting 'player')",
+        "FAIL R2 node-remains-blocking-even-empty legal transition did not create new state",
+        "FAIL R3 build-dew-deducts-exact-recipe legal transition did not create new state",
+        "FAIL R3 reject-insufficient-or-invalid-build Cannot read properties of null (reading 'stock')",
+        "FAIL R3 blocks-building-and-no-overlap legal transition did not create new state",
+        "FAIL R3 dismantle-once-full-refund legal transition did not create new state",
+        "FAIL R3 dismantle-nonadjacent-rejected legal transition did not create new state",
+        "FAIL R3 each-material-conserved-through-build-gather-demolition legal transition did not create new state",
+        "FAIL R4 exact-eight-actions-no-auto-night legal transition did not create new state",
+        "FAIL R4 manual-end-free-next-day-resets-quota legal transition did not create new state",
+        "FAIL R4 early-end-with-unused-actions legal transition did not create new state",
+        "FAIL R4 all-malformed-actions-identity Cannot read properties of null (reading 'stock')",
+        "FAIL R5 promised-day1-before-and-after-night legal transition did not create new state",
+        "FAIL R5 promised-day2-before-and-after-night legal transition did not create new state",
+        "FAIL R5 promised-full-three-night-victory legal transition did not create new state",
+        "FAIL R5 no-buildings-two-nights-death legal transition did not create new state",
+        "FAIL R5 weather-protection-is-camp-neighbor-not-player-location legal transition did not create new state",
+        "FAIL R5 distant-shelter-does-not-protect-camp-rain legal transition did not create new state",
+        "FAIL R5 dry-extra-kills-before-plant-heal legal transition did not create new state",
+        "FAIL R5 two-dew-cups-not-stacked legal transition did not create new state",
+        "FAIL R5 two-planters-not-stacked legal transition did not create new state",
+        "FAIL R5 healing-order-and-cap-alternative-valid-route legal transition did not create new state",
+        "FAIL R5 survive-three-nights-but-missing-shelter-loses legal transition did not create new state",
+        "FAIL R5 victory-does-not-require-player-at-camp legal transition did not create new state",
+        "FAIL R6 terminal-lock-loss-and-win legal transition did not create new state",
+        "FAIL R6 restart-active-loss-and-win legal transition did not create new state",
+        "FAIL R6 freeze-input-fork-determinism legal transition did not create new state",
+        "PASS R6 null-or-nonstate-does-not-crash",
+        "FAIL R6 long-fixed-mixed-conservation Cannot read properties of null (reading 'stock')",
+        "PASS R7 CommonJS",
+        "FAIL R7 browser-global-module-not-rendered-ui legal transition did not create new state",
+        "R1 1/6 FAIL",
+        "R2 0/5 FAIL",
+        "R3 0/6 FAIL",
+        "R4 0/4 FAIL",
+        "R5 0/12 FAIL",
+        "R6 1/5 FAIL",
+        "R7 1/2 FAIL",
+        "SUMMARY 3/40 FAIL"
+      ],
+      "stderr": []
+    },
+    {
+      "args": [
+        "node",
+        "evidence/independent-core-acceptance.cjs",
+        "reference"
+      ],
+      "exit_code": 0,
+      "stdout": [
+        "PASS R1 exact public spec and initial",
+        "PASS R2 move and legal/illegal adjacent gathering",
+        "PASS R2 min1 independent injected boundary and occupied exhausted node",
+        "PASS R3 all recipes and no double refund",
+        "PASS R5 original accepted path every action and all three nights",
+        "PASS R4/R5 early death without buildings and no third day",
+        "PASS R4/R5 alive but missing shelter+planter terminal fails",
+        "PASS R1/R4 eight actions no auto end; dry death before planter healing",
+        "PASS R4 cap of8 and no early win",
+        "PASS R4 weather protection independent from player at camp; away no heal",
+        "PASS R4 remote buildings not camp protection or healing",
+        "PASS R4 duplicate collectors each type once",
+        "PASS R5 away at third night but three camp structures win",
+        "PASS R6 deterministic active/restart and branches",
+        "Node=v24.24.0 core SHA256=763dcca534a1c90f4afaa719619b48be32d7fab74f96b70861e64a4e20414614",
+        "BUYER CLOUD CORE 14/14 PASS; 0 FAIL; R6 true UI and R7 final pack separate; not actual buyer approval."
+      ],
+      "stderr": []
+    },
+    {
+      "args": [
+        "node",
+        "evidence/PLAYTEST_EXACT_FIXTURES.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": [
+        "PASS PLAYTEST E07 distant dewCup does not protect dry night {\"day\":3,\"vitality\":0,\"ended\":true,\"won\":false,\"actions\":8,\"ledger\":[{\"day\":1,\"before\":8,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":5,\"dewHeal\":0,\"plantHeal\":0,\"afterHeal\":5},{\"day\":2,\"before\":5,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":2,\"dewHeal\":0,\"plantHeal\":0,\"afterHeal\":2},{\"day\":3,\"before\":2,\"baseDamage\":3,\"weatherExtra\":3,\"damage\":6,\"afterDamage\":0,\"dewHeal\":0,\"plantHeal\":0,\"afterHeal\":0}]}",
+        "PASS PLAYTEST E08 rain death before adjacent two recovery structures can heal {\"day\":2,\"vitality\":0,\"ended\":true,\"won\":false,\"actions\":7,\"ledger\":[{\"day\":1,\"before\":8,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":5,\"dewHeal\":0,\"plantHeal\":0,\"afterHeal\":5},{\"day\":2,\"before\":5,\"baseDamage\":3,\"weatherExtra\":2,\"damage\":5,\"afterDamage\":0,\"dewHeal\":0,\"plantHeal\":0,\"afterHeal\":0}]}",
+        "PASS PLAYTEST E10 survival without planter still loses {\"day\":3,\"vitality\":5,\"ended\":true,\"won\":false,\"actions\":8,\"ledger\":[{\"day\":1,\"before\":8,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":5,\"dewHeal\":2,\"plantHeal\":0,\"afterHeal\":7},{\"day\":2,\"before\":7,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":4,\"dewHeal\":2,\"plantHeal\":0,\"afterHeal\":6},{\"day\":3,\"before\":6,\"baseDamage\":3,\"weatherExtra\":0,\"damage\":3,\"afterDamage\":3,\"dewHeal\":2,\"plantHeal\":0,\"afterHeal\":5}]}",
+        "SUMMARY 3/3 PASS supplemental independent exact contract routes; not real browser"
+      ],
+      "stderr": []
+    }
+  ],
+  "browser": {
+    "recorded_run_time": "2026-12-31T08:37:01.194Z",
+    "browser": "Chrome/159.0.8154.113",
+    "node": "v24.24.0",
+    "os": "Windows 11 Home China",
+    "method": "real installed Chrome headless clean temporary profile, native CDP mouse/keyboard and Chrome CDP touch events with touch-emulation enabled, local file only, target offline emulation, 390x844 viewport emulation, no physical touch phone or account access",
+    "total": 21,
+    "passed": 21,
+    "test_statuses": [
+      {
+        "name": "P01-initial-offline-file-and-map",
+        "status": "PASS"
+      },
+      {
+        "name": "P02-nonadjacent-and-insufficient-reject",
+        "status": "PASS"
+      },
+      {
+        "name": "P03-keyboard-east-blocked-node",
+        "status": "PASS"
+      },
+      {
+        "name": "P04-keyboard-target-and-gather-space",
+        "status": "PASS"
+      },
+      {
+        "name": "P05-win-route-D1-build-and-weather",
+        "status": "PASS"
+      },
+      {
+        "name": "P06-building-block-and-D2-exhausted-nodes",
+        "status": "PASS"
+      },
+      {
+        "name": "P07-win-route-D2-planter-rain-exempt",
+        "status": "PASS"
+      },
+      {
+        "name": "P08-win-route-third-night-and-lock",
+        "status": "PASS"
+      },
+      {
+        "name": "P09-keyboard-restart",
+        "status": "PASS"
+      },
+      {
+        "name": "P10-no-build-rain-defeat-and-lock",
+        "status": "PASS"
+      },
+      {
+        "name": "P11-dismantle-refunds-once",
+        "status": "PASS"
+      },
+      {
+        "name": "P12-eight-actions-limit-manual-end",
+        "status": "PASS"
+      },
+      {
+        "name": "P13-dry-weather-extra-without-dew",
+        "status": "PASS"
+      },
+      {
+        "name": "P14-offline-reload-full-committed-win",
+        "status": "PASS"
+      },
+      {
+        "name": "P18-alive-but-missing-structures-loss",
+        "status": "PASS"
+      },
+      {
+        "name": "P19-off-camp-third-night-still-win",
+        "status": "PASS"
+      },
+      {
+        "name": "P20-boundary-outside-rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "P21-lethal-dry-no-planter-revival",
+        "status": "PASS"
+      },
+      {
+        "name": "P15-touch-emulated-real-events-390x844",
+        "status": "PASS"
+      },
+      {
+        "name": "P16-touch-restart",
+        "status": "PASS"
+      },
+      {
+        "name": "P17-starter-unimplemented-entry",
+        "status": "PASS"
+      }
+    ],
+    "http_requests": 0,
+    "javascript_exceptions": 0,
+    "console_errors": 0,
+    "selected_game_observations": {
+      "P08-win-route-third-night-and-lock": {
+        "fields": [
+          "3",
+          "2,2",
+          "1",
+          "0",
+          "7",
+          "8",
+          "0",
+          "0"
+        ],
+        "outcome": "云岛安稳 · 胜利",
+        "ledger": [
+          [
+            1,
+            8,
+            3,
+            0,
+            3,
+            5,
+            2,
+            0,
+            7
+          ],
+          [
+            2,
+            7,
+            3,
+            0,
+            3,
+            4,
+            2,
+            1,
+            7
+          ],
+          [
+            3,
+            7,
+            3,
+            0,
+            3,
+            4,
+            2,
+            1,
+            7
+          ]
+        ],
+        "viewport": [
+          1366,
+          900
+        ],
+        "touchPoints": 0,
+        "canvasSha": "fa7e00efd22c28c95e199ee3828913315aed8ba181d5799b78604cb04a958ef6"
+      },
+      "P10-no-build-rain-defeat-and-lock": {
+        "fields": [
+          "2",
+          "2,2",
+          "2",
+          "1",
+          "0",
+          "8",
+          "6",
+          "4"
+        ],
+        "outcome": "活力不足或目标未达 · 失败",
+        "ledger": [
+          [
+            1,
+            8,
+            3,
+            0,
+            3,
+            5,
+            0,
+            0,
+            5
+          ],
+          [
+            2,
+            5,
+            3,
+            2,
+            5,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "viewport": [
+          1366,
+          900
+        ],
+        "touchPoints": 0,
+        "canvasSha": "0f27e8a18f9fa58ecce19d59cc5e5ef672df626bfd8392b99f62fd20234b1f73"
+      },
+      "P15-touch-emulated-real-events-390x844": {
+        "fields": [
+          "1",
+          "2,2",
+          "1",
+          "1",
+          "8",
+          "3",
+          "4",
+          "2"
+        ],
+        "outcome": "守岛进行中",
+        "ledger": [],
+        "viewport": [
+          390,
+          844
+        ],
+        "touchPoints": 5,
+        "canvasSha": "8ce900fc1aa446e3317a71efec6d6add4467ce669ecbeab25c8548526e51c8f4"
+      },
+      "P17-starter-unimplemented-entry": {
+        "fields": [
+          "—",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "outcome": "核心待实现",
+        "ledger": [],
+        "viewport": [
+          1366,
+          900
+        ],
+        "touchPoints": 0,
+        "canvasSha": "5013aabc10d295f761130a650824e6656857761d84d94bef348ef664776e54c8"
+      }
+    },
+    "screens": [
+      {
+        "file": "screens/P01-start.png",
+        "sha256": "c2baa1f0146f1e8eb94fc3e467b6d6b6229cfbf45ae1b563a4849c9c2a5aa3c8",
+        "bytes": 245518
+      },
+      {
+        "file": "screens/P08-victory.png",
+        "sha256": "7ff4a5c959dbd2d7cea1c0a7f8e769c25bff61387efdab488c0907015f84c9d2",
+        "bytes": 207392
+      },
+      {
+        "file": "screens/P10-rain-failure.png",
+        "sha256": "ca414e3198749102c7f9ec2c2bb75841c12a1965b04b1c88bf9082f99c943998",
+        "bytes": 253414
+      },
+      {
+        "file": "screens/P15-touch-narrow.png",
+        "sha256": "978abaa500076cdb94e1f915331dadfc76020325f72071b7b6e8baa50602d0e9",
+        "bytes": 49229
+      },
+      {
+        "file": "screens/P17-starter.png",
+        "sha256": "11dfb1815245b35e8c51b1d2f728623c2444bef05ed23261926dfad3f05fcaf1",
+        "bytes": 231831
+      }
+    ],
+    "test_script_sha256": "114fed13affc73f4235eebfaacdd847dc19ec0accfcf7b92f494ebb68cecd8be"
+  },
+  "redaction": "Only test names, command outputs, selected game states and isolated game screenshots are reproduced. No browser profiles, home paths, email addresses, account identifiers, passwords, agent tokens, private API records or raw URLs to local filesystem."
+}

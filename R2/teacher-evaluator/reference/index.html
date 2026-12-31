@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云岛小屋 · 三日守岛</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#target">跳到操作台</a>
+<main class="app">
+<header class="mast">
+<div class="brand"><div class="logo" aria-hidden="true"><i></i><b></b></div><div><div class="eyebrow">FLOATING HAVEN / 零压生存</div><h1>云岛小屋</h1></div></div>
+<div class="goal"><span id="outcome" class="badge">守岛进行中</span><button id="restart" class="quiet">重开三日</button></div>
+</header>
+<section class="mission"><div><span class="eyebrow">三日任务</span><h2>在云端安顿下来</h2><p>守住第三夜，活力大于 0，并让营地与三类建筑分别相邻。</p></div><div class="weather"><span>今日天气</span><strong id="weather">—</strong></div></section>
+<section class="metrics" aria-label="经营状态">
+<div><span>存活日</span><strong id="day">—</strong><small>共 3 日</small></div><div><span>活力</span><strong id="vitality">—</strong><small>上限 8</small></div>
+<div><span>当日余动作</span><strong id="actions">—</strong><small>每日 8 次</small></div><div><span>纤木 F</span><strong id="stock-f">—</strong><small>库存</small></div>
+<div><span>云石 S</span><strong id="stock-s">—</strong><small>库存</small></div>
+<div><span>当前位置</span><strong id="player-pos">—</strong><small>地图坐标</small></div>
+</section>
+<div class="layout">
+<section class="map-panel">
+<div class="panel-head"><h2>漂浮岛地图 · 7 × 5</h2><span id="selected-chip" class="chip">目标 —</span></div>
+<canvas id="island" width="760" height="550" tabindex="0" aria-label="云岛地图，点击网格选格，方向键移动玩家。"></canvas>
+<div class="legend"><span><i class="swatch camp"></i>营地</span><span><i class="swatch f"></i>纤木节点</span><span><i class="swatch s"></i>云石节点</span><span><i class="swatch player"></i>玩家</span></div>
+<div id="status" class="status" role="status" aria-live="polite">等待操作。</div>
+</section>
+<aside class="sidebar">
+<section class="action-panel">
+<div class="panel-head"><h2>操作台</h2><span class="chip">触控 / 键盘</span></div>
+<div class="move-row"><div class="dpad" aria-label="移动"><button id="move-n" class="dpad-n" aria-label="向北移动">↑</button><button id="move-w" class="dpad-w" aria-label="向西移动">←</button><button id="move-e" class="dpad-e" aria-label="向东移动">→</button><button id="move-s" class="dpad-s" aria-label="向南移动">↓</button></div><div><b>正交移动</b><p>方向键或 WASD。只能进空格和营地。</p></div></div>
+<label for="target" class="field-label">目标格（点击地图 / 使用下拉框）</label><select id="target" class="wide"></select>
+<div class="two"><button id="gather">采集目标</button><button id="dismantle" class="outline">拆除目标</button></div>
+<label for="building-kind" class="field-label">选择建筑</label><select id="building-kind" class="wide"><option value="shelter">庇护所 · F3 S2</option><option value="dewCup">露水杯 · F2 S1</option><option value="planter">种植器 · F2 S2</option></select>
+<button id="build" class="wide build">在目标格建造</button>
+<button id="end-day" class="wide night">结束本日 · 免费</button>
+</section>
+<section class="resource-panel">
+<div class="panel-head"><h2>岛上物资</h2><span class="chip">节点余量</span></div>
+<div class="resources"><div><span>F 节点</span><b id="node-f">—</b></div><div><span>S 节点</span><b id="node-s">—</b></div></div>
+<ul id="building-list" class="build-list"><li>尚未建造</li></ul>
+</section>
+</aside>
+</div>
+<div class="bottom">
+<section class="journal">
+<div class="panel-head"><h2>夜间记录</h2><span id="night-count" class="chip">0 / 3</span></div>
+<div id="journal-body" aria-live="polite"><p class="empty">结束一日后显示实际记录。</p></div>
+</section>
+<section class="rules">
+<div class="panel-head"><h2>守岛规则</h2></div>
+<ul><li>移动、采集、建造、拆除成功消耗 1 动作；无效操作不扣。节点耗光仍占格。</li><li>只能采集、建造、拆除正交相邻目标；采集每次最多 2，拆除返还一次完整配方。</li><li>每夜基础活力 −3；第二夜下雨额外 −2（营地邻庇护免除），第三夜干燥额外 −3（营地邻露水杯免除）。</li><li>活力归零立即失败。存活且人在营地时，收集器 +2、种植器 +1，活力封顶 8。</li></ul><p>键盘：Tab 进入控件，方向键/WASD 移动（非输入控件焦点）；Enter/空格激活按钮。触控：点击网格目标与大按钮。</p>
+</section>
+</div>
+<footer>原创虚构和平建造 · 本地 Canvas2D · 无外部资源或网络依赖</footer>
+</main><script src="core.js"></script><script src="ui.js"></script></body></html>
