@@ -1,0 +1,35 @@
+{
+  "scope": "Only local project/home paths in text evidence, original untouched; result/inputs/expected/commands unchanged except redacted paths",
+  "changes": [
+    {
+      "path": "evidence/chrome-ui-run.log",
+      "original_sha256": "3d26d1e1d9d8baed6b35a41581565a7ef33c3b94f8a5360465055d449e87b34b",
+      "delivery_sha256": "c46043e6d0d7df98a9369490c125b3f620e80013e9b3cfc735a2be9cfd136d56",
+      "change": "local project/user directory redacted; all observed values retained"
+    },
+    {
+      "path": "evidence/chrome-ui-run-pixel-failure.log",
+      "original_sha256": "b5a1ead61fe88d34d4db3ee4d43a9a18511c5c256fd829ede45ecde1fe3b6322",
+      "delivery_sha256": "dad4a7fc2a37bbad2463b128aea4091f002829db74ce8c3542e2c1ef84ce39c3",
+      "change": "local project/user directory redacted; all observed values retained"
+    },
+    {
+      "path": "evidence/chrome-ui-r2-run.log",
+      "original_sha256": "97ff9850ddd8e1e67eac64930f8e89298f6b6a4c187ade5c4ef5a67b183378e8",
+      "delivery_sha256": "2937c1fc1a84cda102d549b09e26f2c133420e10ef07851838e701b5d64fe358",
+      "change": "local project/user directory redacted; all observed values retained"
+    },
+    {
+      "path": "evidence/chrome-run-66d565f7d8f441948bcafa02d992c536/ui-result.json",
+      "original_sha256": "042a02ca3989c056823a7498a2c9101eeddd22cd586d6bda2e8b0cc4dc36ff08",
+      "delivery_sha256": "24170310dad32660dfcab34f40ac377d88d7d35c868fd45330faca139ab310e7",
+      "change": "local project/user directory redacted; all observed values retained"
+    },
+    {
+      "path": "evidence/chrome-r2-run-3b1d455d29ac468da2478874f6fb69ae/ui-result.json",
+      "original_sha256": "fa181b685bf4dab97772f694f7bdce9937b2ed351eb376ca16558bd9e203a48a",
+      "delivery_sha256": "7f864d895d86b4101ae62574e7c5e20327c1205527fac16c9c0e81231e443951",
+      "change": "local project/user directory redacted; all observed values retained"
+    }
+  ]
+}

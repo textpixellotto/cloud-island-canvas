@@ -1,0 +1,19 @@
+Windows actual independent negative run; Node v24.24.0
+cmd=node evidence/run-negative.cjs
+source_sha256=763dcca534a1c90f4afaa719619b48be32d7fab74f96b70861e64a4e20414614
+runner_sha256=b8d3ffe69b32d92f77a6ee998221b2a8406c792f6a68de0d35d7a437b80a01f8
+grader_sha256=708410b91726b9fa8af7b68e1a2463cd635554ff0d5ce9459a996072146cd4d7
+exit=0
+stdout:
+R1-diagonal exit=1 expected=reject-diagonal-long-zero-and-node-obstacles actual=FAIL 38/39
+R2-gather-three exit=1 expected=gather-fiber-exhaustion actual=FAIL 28/39
+R3-refund-twice exit=1 expected=dismantle-once-full-refund actual=FAIL 36/39
+R4-auto-night exit=1 expected=exact-eight-actions-no-auto-night actual=FAIL 36/39
+R5-revive-after-death exit=1 expected=dry-extra-kills-before-plant-heal actual=FAIL 37/39
+R5-stacked-dew exit=1 expected=two-dew-cups-not-stacked actual=FAIL 37/39
+R6-terminal-lock-broken exit=1 expected=terminal-lock-loss-and-win actual=FAIL 38/39
+R6-reset-stale exit=1 expected=restart-active-loss-and-win actual=FAIL 38/39
+R7-missing-spec exit=1 expected=CommonJS actual=FAIL 0/39
+FAULTS 9/9 DETECTED
+
+stderr:

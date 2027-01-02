@@ -1,0 +1,30 @@
+Derived summary of actual ui-result.json — 26/26 PASS
+Chrome/159.0.8154.113
+v24.24.0
+P01-initial-offline-file-and-map PASS
+P02-nonadjacent-and-insufficient-reject PASS
+P03-keyboard-east-blocked-node PASS
+P04-keyboard-target-and-gather-space PASS
+P05-win-route-D1-build-and-weather PASS
+P06-building-block-and-D2-exhausted-nodes PASS
+P07-win-route-D2-planter-rain-exempt PASS
+P08-win-route-third-night-and-lock PASS
+P09-keyboard-restart PASS
+P10-no-build-rain-defeat-and-lock PASS
+P11-dismantle-refunds-once PASS
+P12-eight-actions-limit-manual-end PASS
+P13-dry-weather-extra-without-dew PASS
+P14-offline-reload-full-committed-win PASS
+P18-alive-but-missing-structures-loss PASS
+P19-off-camp-third-night-still-win PASS
+P20-boundary-outside-rejected PASS
+P21-lethal-dry-no-planter-revival PASS
+P15-touch-emulated-real-events-390x844 PASS
+P16-touch-restart PASS
+P17-starter-unimplemented-entry PASS
+R4-D01-move-real-overlay-continuity PASS
+R4-D02-gather-resource-particles PASS
+R4-D03-build-demolish-objectives PASS
+R4-D04-reduced-motion-and-state PASS
+R4-D05-weather-day-transition PASS
+remote=0, JavaScript exceptions=0, console errors=0

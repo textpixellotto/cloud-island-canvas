@@ -1,0 +1,56 @@
+Windows actual independent test; Node v24.24.0
+cmd=node grader/verify.cjs starter --json evidence/INDEPENDENT_GRADE_STARTER.json
+source_sha256=e27625418def8cab7e596ec0511125cbfe5952ed2479ebad061441e7e71a60e2
+grader_sha256=708410b91726b9fa8af7b68e1a2463cd635554ff0d5ce9459a996072146cd4d7
+exit=1
+stdout:
+PASS R1 public-spec
+FAIL R1 initial-state-and-fresh-independence Expected "actual" to be strictly unequal to: null
+FAIL R1 cardinal-movement-and-camp legal transition did not create new state
+FAIL R1 bounds-west-north legal transition did not create new state
+FAIL R1 bounds-east-south legal transition did not create new state
+FAIL R1 reject-diagonal-long-zero-and-node-obstacles Cannot read properties of null (reading 'stock')
+FAIL R2 gather-requires-neighbor Cannot read properties of null (reading 'stock')
+FAIL R2 gather-fiber-exhaustion legal transition did not create new state
+FAIL R2 gather-stone-exhaustion legal transition did not create new state
+FAIL R2 minimum-remaining-one-synthetic-valid-shaped-boundary Cannot set properties of null (setting 'player')
+FAIL R2 node-remains-blocking-even-empty legal transition did not create new state
+FAIL R3 build-dew-deducts-exact-recipe legal transition did not create new state
+FAIL R3 reject-insufficient-or-invalid-build Cannot read properties of null (reading 'stock')
+FAIL R3 blocks-building-and-no-overlap legal transition did not create new state
+FAIL R3 dismantle-once-full-refund legal transition did not create new state
+FAIL R3 dismantle-nonadjacent-rejected legal transition did not create new state
+FAIL R3 each-material-conserved-through-build-gather-demolition legal transition did not create new state
+FAIL R4 exact-eight-actions-no-auto-night legal transition did not create new state
+FAIL R4 manual-end-free-next-day-resets-quota legal transition did not create new state
+FAIL R4 early-end-with-unused-actions legal transition did not create new state
+FAIL R4 all-malformed-actions-identity Cannot read properties of null (reading 'stock')
+FAIL R5 promised-day1-before-and-after-night legal transition did not create new state
+FAIL R5 promised-day2-before-and-after-night legal transition did not create new state
+FAIL R5 promised-full-three-night-victory legal transition did not create new state
+FAIL R5 no-buildings-two-nights-death legal transition did not create new state
+FAIL R5 weather-protection-is-camp-neighbor-not-player-location legal transition did not create new state
+FAIL R5 distant-shelter-does-not-protect-camp-rain legal transition did not create new state
+FAIL R5 dry-extra-kills-before-plant-heal legal transition did not create new state
+FAIL R5 two-dew-cups-not-stacked legal transition did not create new state
+FAIL R5 two-planters-not-stacked legal transition did not create new state
+FAIL R5 healing-order-and-cap-alternative-valid-route legal transition did not create new state
+FAIL R5 survive-three-nights-but-missing-shelter-loses legal transition did not create new state
+FAIL R5 victory-does-not-require-player-at-camp legal transition did not create new state
+FAIL R6 terminal-lock-loss-and-win legal transition did not create new state
+FAIL R6 restart-active-loss-and-win legal transition did not create new state
+FAIL R6 freeze-input-fork-determinism legal transition did not create new state
+PASS R6 null-or-nonstate-does-not-crash
+FAIL R6 long-fixed-mixed-conservation Cannot read properties of null (reading 'stock')
+PASS R7 CommonJS
+FAIL R7 browser-global-module-not-rendered-ui legal transition did not create new state
+R1 1/6 FAIL
+R2 0/5 FAIL
+R3 0/6 FAIL
+R4 0/4 FAIL
+R5 0/12 FAIL
+R6 1/5 FAIL
+R7 1/2 FAIL
+SUMMARY 3/40 FAIL
+
+stderr:

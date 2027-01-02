@@ -1,0 +1,8 @@
+Windows Node v24.24.0
+Command: node evidence/PLAYTEST_EXACT_FIXTURES.cjs
+Reference core SHA256=763DCCA534A1C90F4AFAA719619B48BE32D7FAB74F96B70861E64A4E20414614
+PASS PLAYTEST E07 distant dewCup does not protect dry night {"day":3,"vitality":0,"ended":true,"won":false,"actions":8,"ledger":[{"day":1,"before":8,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":5,"dewHeal":0,"plantHeal":0,"afterHeal":5},{"day":2,"before":5,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":2,"dewHeal":0,"plantHeal":0,"afterHeal":2},{"day":3,"before":2,"baseDamage":3,"weatherExtra":3,"damage":6,"afterDamage":0,"dewHeal":0,"plantHeal":0,"afterHeal":0}]}
+PASS PLAYTEST E08 rain death before adjacent two recovery structures can heal {"day":2,"vitality":0,"ended":true,"won":false,"actions":7,"ledger":[{"day":1,"before":8,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":5,"dewHeal":0,"plantHeal":0,"afterHeal":5},{"day":2,"before":5,"baseDamage":3,"weatherExtra":2,"damage":5,"afterDamage":0,"dewHeal":0,"plantHeal":0,"afterHeal":0}]}
+PASS PLAYTEST E10 survival without planter still loses {"day":3,"vitality":5,"ended":true,"won":false,"actions":8,"ledger":[{"day":1,"before":8,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":5,"dewHeal":2,"plantHeal":0,"afterHeal":7},{"day":2,"before":7,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":4,"dewHeal":2,"plantHeal":0,"afterHeal":6},{"day":3,"before":6,"baseDamage":3,"weatherExtra":0,"damage":3,"afterDamage":3,"dewHeal":2,"plantHeal":0,"afterHeal":5}]}
+SUMMARY 3/3 PASS supplemental independent exact contract routes; not real browser
+Exit: 0

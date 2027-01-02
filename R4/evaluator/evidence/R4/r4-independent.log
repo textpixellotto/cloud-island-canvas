@@ -1,0 +1,16 @@
+PASS R1 exact public spec and initial
+PASS R2 move and legal/illegal adjacent gathering
+PASS R2 min1 independent injected boundary and occupied exhausted node
+PASS R3 all recipes and no double refund
+PASS R5 original accepted path every action and all three nights
+PASS R4/R5 early death without buildings and no third day
+PASS R4/R5 alive but missing shelter+planter terminal fails
+PASS R1/R4 eight actions no auto end; dry death before planter healing
+PASS R4 cap of8 and no early win
+PASS R4 weather protection independent from player at camp; away no heal
+PASS R4 remote buildings not camp protection or healing
+PASS R4 duplicate collectors each type once
+PASS R5 away at third night but three camp structures win
+PASS R6 deterministic active/restart and branches
+Node=v24.24.0 core SHA256=763dcca534a1c90f4afaa719619b48be32d7fab74f96b70861e64a4e20414614
+BUYER CLOUD CORE 14/14 PASS; 0 FAIL; R6 true UI and R7 final pack separate; not actual buyer approval.

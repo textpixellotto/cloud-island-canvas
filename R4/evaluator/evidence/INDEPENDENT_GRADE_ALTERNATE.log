@@ -1,0 +1,56 @@
+Windows actual independent test; Node v24.24.0
+cmd=node grader/verify.cjs integration/alternate-private --json evidence/INDEPENDENT_GRADE_ALTERNATE.json
+source_sha256=f4df7f153b93d7ad6cb17d8aedf89a664bd15ec0428e7a525761c5bc9b296619
+grader_sha256=708410b91726b9fa8af7b68e1a2463cd635554ff0d5ce9459a996072146cd4d7
+exit=0
+stdout:
+PASS R1 public-spec
+PASS R1 initial-state-and-fresh-independence
+PASS R1 cardinal-movement-and-camp
+PASS R1 bounds-west-north
+PASS R1 bounds-east-south
+PASS R1 reject-diagonal-long-zero-and-node-obstacles
+PASS R2 gather-requires-neighbor
+PASS R2 gather-fiber-exhaustion
+PASS R2 gather-stone-exhaustion
+PASS R2 minimum-remaining-one-synthetic-valid-shaped-boundary
+PASS R2 node-remains-blocking-even-empty
+PASS R3 build-dew-deducts-exact-recipe
+PASS R3 reject-insufficient-or-invalid-build
+PASS R3 blocks-building-and-no-overlap
+PASS R3 dismantle-once-full-refund
+PASS R3 dismantle-nonadjacent-rejected
+PASS R3 each-material-conserved-through-build-gather-demolition
+PASS R4 exact-eight-actions-no-auto-night
+PASS R4 manual-end-free-next-day-resets-quota
+PASS R4 early-end-with-unused-actions
+PASS R4 all-malformed-actions-identity
+PASS R5 promised-day1-before-and-after-night
+PASS R5 promised-day2-before-and-after-night
+PASS R5 promised-full-three-night-victory
+PASS R5 no-buildings-two-nights-death
+PASS R5 weather-protection-is-camp-neighbor-not-player-location
+PASS R5 distant-shelter-does-not-protect-camp-rain
+PASS R5 dry-extra-kills-before-plant-heal
+PASS R5 two-dew-cups-not-stacked
+PASS R5 two-planters-not-stacked
+PASS R5 healing-order-and-cap-alternative-valid-route
+PASS R5 survive-three-nights-but-missing-shelter-loses
+PASS R5 victory-does-not-require-player-at-camp
+PASS R6 terminal-lock-loss-and-win
+PASS R6 restart-active-loss-and-win
+PASS R6 freeze-input-fork-determinism
+PASS R6 null-or-nonstate-does-not-crash
+PASS R6 long-fixed-mixed-conservation
+PASS R7 CommonJS
+PASS R7 browser-global-module-not-rendered-ui
+R1 6/6 PASS
+R2 5/5 PASS
+R3 6/6 PASS
+R4 4/4 PASS
+R5 12/12 PASS
+R6 5/5 PASS
+R7 2/2 PASS
+SUMMARY 40/40 PASS
+
+stderr:

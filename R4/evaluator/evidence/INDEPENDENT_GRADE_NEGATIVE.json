@@ -1,0 +1,1259 @@
+{
+  "schema": "15394-independent-negative-v1",
+  "node": "v24.24.0",
+  "target": "original reference wrapped, behavior only",
+  "results": [
+    {
+      "id": "R1-diagonal",
+      "expectedFailure": "reject-diagonal-long-zero-and-node-obstacles",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 38,
+        "failed": 1
+      },
+      "observedFailure": {
+        "rule": "R1",
+        "id": "reject-diagonal-long-zero-and-node-obstacles",
+        "expected": true,
+        "pass": false,
+        "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n...\n    player: {\n+     x: 3,\n+     y: 3\n-     x: 2,\n-     y: 2\n    },\n    stock: {\n      F: 2,\n      S: 1\n    },\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R1",
+          "id": "reject-diagonal-long-zero-and-node-obstacles",
+          "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n...\n    player: {\n+     x: 3,\n+     y: 3\n-     x: 2,\n-     y: 2\n    },\n    stock: {\n      F: 2,\n      S: 1\n    },\n",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R2-gather-three",
+      "expectedFailure": "gather-fiber-exhaustion",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 28,
+        "failed": 11
+      },
+      "observedFailure": {
+        "rule": "R2",
+        "id": "gather-fiber-exhaustion",
+        "expected": {
+          "F": 8,
+          "S": 1,
+          "Fnode": 0,
+          "actions": 4
+        },
+        "pass": false,
+        "error": "legal transition did not create new state"
+      },
+      "allFailed": [
+        {
+          "rule": "R2",
+          "id": "gather-fiber-exhaustion",
+          "error": "legal transition did not create new state",
+          "expected": {
+            "F": 8,
+            "S": 1,
+            "Fnode": 0,
+            "actions": 4
+          }
+        },
+        {
+          "rule": "R2",
+          "id": "node-remains-blocking-even-empty",
+          "error": "legal transition did not create new state",
+          "expected": true
+        },
+        {
+          "rule": "R3",
+          "id": "each-material-conserved-through-build-gather-demolition",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   F: 3,\n+   S: 1\n-   F: 1,\n-   S: 0\n  }\n",
+          "expected": true
+        },
+        {
+          "rule": "R5",
+          "id": "promised-day1-before-and-after-night",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   F: 3,\n+   S: 1\n-   F: 1,\n-   S: 0\n  }\n",
+          "expected": {
+            "before": {
+              "F": 1,
+              "S": 0,
+              "Fnode": 2,
+              "Snode": 2,
+              "actions": 1
+            },
+            "after": {
+              "day": 2,
+              "vitality": 7,
+              "actions": 8,
+              "ledger": {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 0,
+                "afterHeal": 7
+              }
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "promised-day2-before-and-after-night",
+          "error": "legal transition did not create new state",
+          "expected": {
+            "before": {
+              "F": 1,
+              "S": 0,
+              "Fnode": 0,
+              "Snode": 0,
+              "actions": 3
+            },
+            "after": {
+              "day": 3,
+              "vitality": 7,
+              "actions": 8,
+              "ledger": {
+                "day": 2,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              }
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "promised-full-three-night-victory",
+          "error": "legal transition did not create new state",
+          "expected": {
+            "day": 3,
+            "vitality": 7,
+            "actions": 8,
+            "ended": true,
+            "won": true,
+            "F": 1,
+            "S": 0,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 0,
+                "afterHeal": 7
+              },
+              {
+                "day": 2,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              },
+              {
+                "day": 3,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "healing-order-and-cap-alternative-valid-route",
+          "error": "legal transition did not create new state",
+          "expected": {
+            "day": 3,
+            "vitality": 8,
+            "won": true,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              },
+              {
+                "day": 2,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              },
+              {
+                "day": 3,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "victory-does-not-require-player-at-camp",
+          "error": "legal transition did not create new state",
+          "expected": {
+            "day": 3,
+            "vitality": 4,
+            "won": true,
+            "actions": 7
+          }
+        },
+        {
+          "rule": "R6",
+          "id": "terminal-lock-loss-and-win",
+          "error": "legal transition did not create new state",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "restart-active-loss-and-win",
+          "error": "legal transition did not create new state",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "freeze-input-fork-determinism",
+          "error": "Expected values to be strictly equal:\n\n5 !== 4\n",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R3-refund-twice",
+      "expectedFailure": "dismantle-once-full-refund",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 36,
+        "failed": 3
+      },
+      "observedFailure": {
+        "rule": "R3",
+        "id": "dismantle-once-full-refund",
+        "expected": {
+          "F": 2,
+          "S": 1,
+          "actions": 6,
+          "buildings": 0
+        },
+        "pass": false,
+        "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 5,\n-   actions: 6,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n...\n    stock: {\n+     F: 4,\n+     S: 2\n-     F: 2,\n-     S: 1\n    },\n    vitality: 8,\n    won: false\n  }\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R3",
+          "id": "dismantle-once-full-refund",
+          "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 5,\n-   actions: 6,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n...\n    stock: {\n+     F: 4,\n+     S: 2\n-     F: 2,\n-     S: 1\n    },\n    vitality: 8,\n    won: false\n  }\n",
+          "expected": {
+            "F": 2,
+            "S": 1,
+            "actions": 6,
+            "buildings": 0
+          }
+        },
+        {
+          "rule": "R4",
+          "id": "exact-eight-actions-no-auto-night",
+          "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: -1,\n-   actions: 0,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n...\n    stock: {\n+     F: 4,\n+     S: 2\n-     F: 2,\n-     S: 1\n    },\n    vitality: 8,\n    won: false\n  }\n",
+          "expected": {
+            "day": 1,
+            "actions": 0,
+            "vitality": 8,
+            "ledger": 0
+          }
+        },
+        {
+          "rule": "R6",
+          "id": "long-fixed-mixed-conservation",
+          "error": "material conservation F\n\n10 !== 8\n",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R4-auto-night",
+      "expectedFailure": "exact-eight-actions-no-auto-night",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 36,
+        "failed": 3
+      },
+      "observedFailure": {
+        "rule": "R4",
+        "id": "exact-eight-actions-no-auto-night",
+        "expected": {
+          "day": 1,
+          "actions": 0,
+          "vitality": 8,
+          "ledger": 0
+        },
+        "pass": false,
+        "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 2,\n    ended: false,\n    ledger: [\n      {\n...\n    player: {\n+     x: 3,\n-     x: 2,\n      y: 2\n    },\n    stock: {\n      F: 2,\n      S: 1\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R4",
+          "id": "exact-eight-actions-no-auto-night",
+          "error": "invalid transition not original reference\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 2,\n    ended: false,\n    ledger: [\n      {\n...\n    player: {\n+     x: 3,\n-     x: 2,\n      y: 2\n    },\n    stock: {\n      F: 2,\n      S: 1\n",
+          "expected": {
+            "day": 1,
+            "actions": 0,
+            "vitality": 8,
+            "ledger": 0
+          }
+        },
+        {
+          "rule": "R4",
+          "id": "manual-end-free-next-day-resets-quota",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      afterDamage: 5,\n      afterHeal: 5,\n      baseDamage: 3,\n...\n    },\n+   {\n+     afterDamage: 0,\n+     afterHeal: 0,\n+     baseDamage: 3,\n+     before: 5,\n+     damage: 5,\n+     day: 2,\n+     dewHeal: 0,\n+     plantHeal: 0,\n+     weatherExtra: 2\n+   }\n  ]\n",
+          "expected": {
+            "day": 2,
+            "actions": 8,
+            "vitality": 5
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "weather-protection-is-camp-neighbor-not-player-location",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    day: 3,\n    ledger: [\n      {\n        afterDamage: 5,\n...\n      },\n+     {\n+       afterDamage: 0,\n+       afterHeal: 0,\n+       baseDamage: 3,\n+       before: 2,\n+       damage: 3,\n+       day: 3,\n+       dewHeal: 0,\n+       plantHeal: 0,\n+       weatherExtra: 0\n+     }\n    ],\n+   vitality: 0\n-   vitality: 2\n  }\n",
+          "expected": {
+            "day": 3,
+            "vitality": 2,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 5
+              },
+              {
+                "day": 2,
+                "before": 5,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 2,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 2
+              }
+            ]
+          },
+          "actual": {
+            "day": 3,
+            "vitality": 0,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 5
+              },
+              {
+                "day": 2,
+                "before": 5,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 2,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 2
+              },
+              {
+                "day": 3,
+                "before": 2,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 0,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5-revive-after-death",
+      "expectedFailure": "dry-extra-kills-before-plant-heal",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 37,
+        "failed": 2
+      },
+      "observedFailure": {
+        "rule": "R5",
+        "id": "dry-extra-kills-before-plant-heal",
+        "expected": {
+          "day": 3,
+          "vitality": 0,
+          "ended": true,
+          "ledger": {
+            "day": 3,
+            "before": 4,
+            "baseDamage": 3,
+            "weatherExtra": 3,
+            "damage": 6,
+            "afterDamage": 0,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 0
+          }
+        },
+        "actual": {
+          "day": 3,
+          "vitality": 1,
+          "ended": false,
+          "ledger": {
+            "day": 3,
+            "before": 4,
+            "baseDamage": 3,
+            "weatherExtra": 3,
+            "damage": 6,
+            "afterDamage": 0,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 0
+          }
+        },
+        "pass": false,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    day: 3,\n+   ended: false,\n-   ended: true,\n    ledger: {\n      afterDamage: 0,\n      afterHeal: 0,\n      baseDamage: 3,\n      before: 4,\n...\n    },\n+   vitality: 1\n-   vitality: 0\n  }\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R5",
+          "id": "dry-extra-kills-before-plant-heal",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    day: 3,\n+   ended: false,\n-   ended: true,\n    ledger: {\n      afterDamage: 0,\n      afterHeal: 0,\n      baseDamage: 3,\n      before: 4,\n...\n    },\n+   vitality: 1\n-   vitality: 0\n  }\n",
+          "expected": {
+            "day": 3,
+            "vitality": 0,
+            "ended": true,
+            "ledger": {
+              "day": 3,
+              "before": 4,
+              "baseDamage": 3,
+              "weatherExtra": 3,
+              "damage": 6,
+              "afterDamage": 0,
+              "dewHeal": 0,
+              "plantHeal": 0,
+              "afterHeal": 0
+            }
+          },
+          "actual": {
+            "day": 3,
+            "vitality": 1,
+            "ended": false,
+            "ledger": {
+              "day": 3,
+              "before": 4,
+              "baseDamage": 3,
+              "weatherExtra": 3,
+              "damage": 6,
+              "afterDamage": 0,
+              "dewHeal": 0,
+              "plantHeal": 0,
+              "afterHeal": 0
+            }
+          }
+        },
+        {
+          "rule": "R6",
+          "id": "null-or-nonstate-does-not-crash",
+          "error": "Cannot read properties of null (reading 'ended')",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R5-stacked-dew",
+      "expectedFailure": "two-dew-cups-not-stacked",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 37,
+        "failed": 2
+      },
+      "observedFailure": {
+        "rule": "R5",
+        "id": "two-dew-cups-not-stacked",
+        "expected": {
+          "vitality": 7,
+          "ledger": {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          }
+        },
+        "actual": {
+          "vitality": 8,
+          "ledger": {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          }
+        },
+        "pass": false,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    ledger: {\n      afterDamage: 5,\n      afterHeal: 7,\n      baseDamage: 3,\n...\n    },\n+   vitality: 8\n-   vitality: 7\n  }\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R5",
+          "id": "two-dew-cups-not-stacked",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    ledger: {\n      afterDamage: 5,\n      afterHeal: 7,\n      baseDamage: 3,\n...\n    },\n+   vitality: 8\n-   vitality: 7\n  }\n",
+          "expected": {
+            "vitality": 7,
+            "ledger": {
+              "day": 1,
+              "before": 8,
+              "baseDamage": 3,
+              "weatherExtra": 0,
+              "damage": 3,
+              "afterDamage": 5,
+              "dewHeal": 2,
+              "plantHeal": 0,
+              "afterHeal": 7
+            }
+          },
+          "actual": {
+            "vitality": 8,
+            "ledger": {
+              "day": 1,
+              "before": 8,
+              "baseDamage": 3,
+              "weatherExtra": 0,
+              "damage": 3,
+              "afterDamage": 5,
+              "dewHeal": 2,
+              "plantHeal": 0,
+              "afterHeal": 7
+            }
+          }
+        },
+        {
+          "rule": "R6",
+          "id": "null-or-nonstate-does-not-crash",
+          "error": "Cannot read properties of null (reading 'buildings')",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R6-terminal-lock-broken",
+      "expectedFailure": "terminal-lock-loss-and-win",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 38,
+        "failed": 1
+      },
+      "observedFailure": {
+        "rule": "R6",
+        "id": "terminal-lock-loss-and-win",
+        "expected": true,
+        "pass": false,
+        "error": "invalid transition not original reference\n+ actual - expected\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 2,\n    ended: true,\n    ledger: [\n      {\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R6",
+          "id": "terminal-lock-loss-and-win",
+          "error": "invalid transition not original reference\n+ actual - expected\n\n  {\n+   actions: 7,\n-   actions: 8,\n    buildings: [],\n    day: 2,\n    ended: true,\n    ledger: [\n      {\n",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R6-reset-stale",
+      "expectedFailure": "restart-active-loss-and-win",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 38,
+        "failed": 1
+      },
+      "observedFailure": {
+        "rule": "R6",
+        "id": "restart-active-loss-and-win",
+        "expected": true,
+        "pass": false,
+        "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 6,\n-   actions: 8,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n      {\n        kind: 'F',\n+       remaining: 4,\n-       remaining: 6,\n        x: 3,\n        y: 1\n      },\n      {\n        kind: 'S',\n...\n    player: {\n+     x: 3,\n-     x: 2,\n      y: 2\n    },\n    stock: {\n+     F: 4,\n-     F: 2,\n      S: 1\n    },\n    vitality: 8,\n    won: false\n  }\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R6",
+          "id": "restart-active-loss-and-win",
+          "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n+   actions: 6,\n-   actions: 8,\n    buildings: [],\n    day: 1,\n    ended: false,\n    ledger: [],\n    nodes: [\n      {\n        kind: 'F',\n+       remaining: 4,\n-       remaining: 6,\n        x: 3,\n        y: 1\n      },\n      {\n        kind: 'S',\n...\n    player: {\n+     x: 3,\n-     x: 2,\n      y: 2\n    },\n    stock: {\n+     F: 4,\n-     F: 2,\n      S: 1\n    },\n    vitality: 8,\n    won: false\n  }\n",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "R7-missing-spec",
+      "expectedFailure": "CommonJS",
+      "exit": 1,
+      "summary": {
+        "total": 39,
+        "passed": 0,
+        "failed": 39
+      },
+      "observedFailure": {
+        "rule": "R7",
+        "id": "CommonJS",
+        "expected": true,
+        "pass": false,
+        "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n"
+      },
+      "allFailed": [
+        {
+          "rule": "R1",
+          "id": "public-spec",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "width": 7,
+            "height": 5,
+            "camp": {
+              "x": 2,
+              "y": 2
+            },
+            "stock": {
+              "F": 2,
+              "S": 1
+            },
+            "max": 8,
+            "quota": 8,
+            "days": 3
+          }
+        },
+        {
+          "rule": "R1",
+          "id": "initial-state-and-fresh-independence",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 1,
+            "player": {
+              "x": 2,
+              "y": 2
+            },
+            "stock": {
+              "F": 2,
+              "S": 1
+            },
+            "vitality": 8,
+            "actions": 8,
+            "nodes": [
+              {
+                "kind": "F",
+                "x": 3,
+                "y": 1,
+                "remaining": 6
+              },
+              {
+                "kind": "S",
+                "x": 3,
+                "y": 3,
+                "remaining": 4
+              }
+            ],
+            "buildings": [],
+            "ended": false,
+            "won": false,
+            "ledger": []
+          }
+        },
+        {
+          "rule": "R1",
+          "id": "cardinal-movement-and-camp",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "x": 2,
+            "y": 2,
+            "actions": 6
+          }
+        },
+        {
+          "rule": "R1",
+          "id": "bounds-west-north",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "x": 0,
+            "y": 0,
+            "actions": 4
+          }
+        },
+        {
+          "rule": "R1",
+          "id": "bounds-east-south",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "x": 6,
+            "y": 4,
+            "actions": 2
+          }
+        },
+        {
+          "rule": "R1",
+          "id": "reject-diagonal-long-zero-and-node-obstacles",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R2",
+          "id": "gather-requires-neighbor",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R2",
+          "id": "gather-fiber-exhaustion",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "F": 8,
+            "S": 1,
+            "Fnode": 0,
+            "actions": 4
+          }
+        },
+        {
+          "rule": "R2",
+          "id": "gather-stone-exhaustion",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "F": 2,
+            "S": 5,
+            "Snode": 0,
+            "actions": 5
+          }
+        },
+        {
+          "rule": "R2",
+          "id": "minimum-remaining-one-synthetic-valid-shaped-boundary",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "F": 8,
+            "remaining": 0,
+            "actions": 7
+          }
+        },
+        {
+          "rule": "R2",
+          "id": "node-remains-blocking-even-empty",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R3",
+          "id": "build-dew-deducts-exact-recipe",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "F": 0,
+            "S": 0,
+            "actions": 7,
+            "buildings": 1
+          }
+        },
+        {
+          "rule": "R3",
+          "id": "reject-insufficient-or-invalid-build",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R3",
+          "id": "blocks-building-and-no-overlap",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R3",
+          "id": "dismantle-once-full-refund",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "F": 2,
+            "S": 1,
+            "actions": 6,
+            "buildings": 0
+          }
+        },
+        {
+          "rule": "R3",
+          "id": "dismantle-nonadjacent-rejected",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R3",
+          "id": "each-material-conserved-through-build-gather-demolition",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R4",
+          "id": "exact-eight-actions-no-auto-night",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 1,
+            "actions": 0,
+            "vitality": 8,
+            "ledger": 0
+          }
+        },
+        {
+          "rule": "R4",
+          "id": "manual-end-free-next-day-resets-quota",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 2,
+            "actions": 8,
+            "vitality": 5
+          }
+        },
+        {
+          "rule": "R4",
+          "id": "early-end-with-unused-actions",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 2,
+            "actions": 8,
+            "vitality": 5
+          }
+        },
+        {
+          "rule": "R4",
+          "id": "all-malformed-actions-identity",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "rejected": 15
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "promised-day1-before-and-after-night",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "before": {
+              "F": 1,
+              "S": 0,
+              "Fnode": 2,
+              "Snode": 2,
+              "actions": 1
+            },
+            "after": {
+              "day": 2,
+              "vitality": 7,
+              "actions": 8,
+              "ledger": {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 0,
+                "afterHeal": 7
+              }
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "promised-day2-before-and-after-night",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "before": {
+              "F": 1,
+              "S": 0,
+              "Fnode": 0,
+              "Snode": 0,
+              "actions": 3
+            },
+            "after": {
+              "day": 3,
+              "vitality": 7,
+              "actions": 8,
+              "ledger": {
+                "day": 2,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              }
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "promised-full-three-night-victory",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 7,
+            "actions": 8,
+            "ended": true,
+            "won": true,
+            "F": 1,
+            "S": 0,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 0,
+                "afterHeal": 7
+              },
+              {
+                "day": 2,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              },
+              {
+                "day": 3,
+                "before": 7,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 4,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 7
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "no-buildings-two-nights-death",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 2,
+            "vitality": 0,
+            "actions": 8,
+            "ended": true,
+            "won": false,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 5
+              },
+              {
+                "day": 2,
+                "before": 5,
+                "baseDamage": 3,
+                "weatherExtra": 2,
+                "damage": 5,
+                "afterDamage": 0,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 0
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "weather-protection-is-camp-neighbor-not-player-location",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 2,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 5
+              },
+              {
+                "day": 2,
+                "before": 5,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 2,
+                "dewHeal": 0,
+                "plantHeal": 0,
+                "afterHeal": 2
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "distant-shelter-does-not-protect-camp-rain",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "vitality": 0,
+            "won": false,
+            "ledger": {
+              "day": 2,
+              "before": 5,
+              "baseDamage": 3,
+              "weatherExtra": 2,
+              "damage": 5,
+              "afterDamage": 0,
+              "dewHeal": 0,
+              "plantHeal": 0,
+              "afterHeal": 0
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "dry-extra-kills-before-plant-heal",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 0,
+            "ended": true,
+            "ledger": {
+              "day": 3,
+              "before": 4,
+              "baseDamage": 3,
+              "weatherExtra": 3,
+              "damage": 6,
+              "afterDamage": 0,
+              "dewHeal": 0,
+              "plantHeal": 0,
+              "afterHeal": 0
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "two-dew-cups-not-stacked",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "vitality": 7,
+            "ledger": {
+              "day": 1,
+              "before": 8,
+              "baseDamage": 3,
+              "weatherExtra": 0,
+              "damage": 3,
+              "afterDamage": 5,
+              "dewHeal": 2,
+              "plantHeal": 0,
+              "afterHeal": 7
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "two-planters-not-stacked",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "vitality": 6,
+            "ledger": {
+              "day": 1,
+              "before": 8,
+              "baseDamage": 3,
+              "weatherExtra": 0,
+              "damage": 3,
+              "afterDamage": 5,
+              "dewHeal": 0,
+              "plantHeal": 1,
+              "afterHeal": 6
+            }
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "healing-order-and-cap-alternative-valid-route",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 8,
+            "won": true,
+            "ledger": [
+              {
+                "day": 1,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              },
+              {
+                "day": 2,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              },
+              {
+                "day": 3,
+                "before": 8,
+                "baseDamage": 3,
+                "weatherExtra": 0,
+                "damage": 3,
+                "afterDamage": 5,
+                "dewHeal": 2,
+                "plantHeal": 1,
+                "afterHeal": 8
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "survive-three-nights-but-missing-shelter-loses",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 6,
+            "ended": true,
+            "won": false
+          }
+        },
+        {
+          "rule": "R5",
+          "id": "victory-does-not-require-player-at-camp",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": {
+            "day": 3,
+            "vitality": 4,
+            "won": true,
+            "actions": 7
+          }
+        },
+        {
+          "rule": "R6",
+          "id": "terminal-lock-loss-and-win",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "restart-active-loss-and-win",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "freeze-input-fork-determinism",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "null-or-nonstate-does-not-crash",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R6",
+          "id": "long-fixed-mixed-conservation",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        },
+        {
+          "rule": "R7",
+          "id": "CommonJS",
+          "error": "missing API getSpec\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}

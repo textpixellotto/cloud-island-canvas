@@ -1,0 +1,25 @@
+Local Windows developer testing only; independent grader/browser review separate.
+Node v24.24.0
+Core SHA256 763DCCA534A1C90F4AFAA719619B48BE32D7FAB74F96B70861E64A4E20414614
+Test SHA256 3397516AEC2FDFAF933BD1010E1E0CDD6E28819C836EB9E9B25607D3403B1108
+Command: node evidence/CORE_DEV_15394.cjs
+Exit: 0
+STDERR: empty
+STDOUT:
+PASS initial 7x5, camp, fixed resources, independent arrays
+PASS orthogonal movement only; camp allowed; node and OOB blocked
+PASS gather adjacent min2, exhaust stays blocked, no invalid debit
+PASS build cost, occupied blockers, dismantle exact single refund
+PASS exactly eight actions; manual free END_DAY allowed at zero
+PASS accepted D1 exact seven actions, stock 1/0, nodes 2/2, vitality 7
+PASS accepted D2 exact five actions, node 0/0, storm protection, vitality 7
+PASS accepted D3 victory 7, all three camp neighbours, terminal free balance
+PASS no building: two free nights 8 -> 5 -> 0, immediate loss
+PASS surviving third night without three types still loses
+PASS player away: no recovery, weather protected by camp neighbour; final win independent of player position
+PASS death before recovery despite collector; camp-neighbour types count once
+PASS camp-distant shelter not protective; camp-distant collector not healing
+PASS both camp recoveries cap 8; valid local fixture
+PASS terminal immutable except restart; unknown/invalid actions strict identity
+PASS deterministic repeat and global browser-like VM export, not real browser
+PASS 16 developer groups; accepted path and resource conservation checked

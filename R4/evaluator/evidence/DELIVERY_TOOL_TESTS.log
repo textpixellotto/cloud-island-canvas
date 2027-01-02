@@ -1,0 +1,15 @@
+test_archive_matching (test_verify_delivery.PackageTests.test_archive_matching) ... ok
+test_archive_traversal (test_verify_delivery.PackageTests.test_archive_traversal) ... ok
+test_case_duplicate_archive (test_verify_delivery.PackageTests.test_case_duplicate_archive) ... ok
+test_credential_detection (test_verify_delivery.PackageTests.test_credential_detection) ... ok
+test_normal_two_roles (test_verify_delivery.PackageTests.test_normal_two_roles) ... ok
+test_personal_home_detected_without_print (test_verify_delivery.PackageTests.test_personal_home_detected_without_print) ... ok
+test_remote_runtime (test_verify_delivery.PackageTests.test_remote_runtime) ... ok
+test_starter_role_no_reference (test_verify_delivery.PackageTests.test_starter_role_no_reference) ... ok
+test_tampered_hash (test_verify_delivery.PackageTests.test_tampered_hash) ... ok
+test_wrong_answer_copied (test_verify_delivery.PackageTests.test_wrong_answer_copied) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.689s
+
+OK

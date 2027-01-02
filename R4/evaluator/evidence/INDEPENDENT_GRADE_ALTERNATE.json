@@ -1,0 +1,1025 @@
+{
+  "schema": "15394-independent-logic-v1",
+  "target": "integration/alternate-private/core.js",
+  "node": "v24.24.0",
+  "sourceSha256": "f4df7f153b93d7ad6cb17d8aedf89a664bd15ec0428e7a525761c5bc9b296619",
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0
+  },
+  "rules": {
+    "R1": {
+      "passed": 6,
+      "failed": 0,
+      "total": 6
+    },
+    "R2": {
+      "passed": 5,
+      "failed": 0,
+      "total": 5
+    },
+    "R3": {
+      "passed": 6,
+      "failed": 0,
+      "total": 6
+    },
+    "R4": {
+      "passed": 4,
+      "failed": 0,
+      "total": 4
+    },
+    "R5": {
+      "passed": 12,
+      "failed": 0,
+      "total": 12
+    },
+    "R6": {
+      "passed": 5,
+      "failed": 0,
+      "total": 5
+    },
+    "R7": {
+      "passed": 2,
+      "failed": 0,
+      "total": 2
+    }
+  },
+  "cases": [
+    {
+      "rule": "R1",
+      "id": "public-spec",
+      "expected": {
+        "width": 7,
+        "height": 5,
+        "camp": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "max": 8,
+        "quota": 8,
+        "days": 3
+      },
+      "actual": {
+        "width": 7,
+        "height": 5,
+        "camp": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "max": 8,
+        "quota": 8,
+        "days": 3
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "initial-state-and-fresh-independence",
+      "expected": {
+        "day": 1,
+        "player": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "vitality": 8,
+        "actions": 8,
+        "nodes": [
+          {
+            "kind": "F",
+            "x": 3,
+            "y": 1,
+            "remaining": 6
+          },
+          {
+            "kind": "S",
+            "x": 3,
+            "y": 3,
+            "remaining": 4
+          }
+        ],
+        "buildings": [],
+        "ended": false,
+        "won": false,
+        "ledger": []
+      },
+      "actual": {
+        "day": 1,
+        "player": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "vitality": 8,
+        "actions": 8,
+        "nodes": [
+          {
+            "kind": "F",
+            "x": 3,
+            "y": 1,
+            "remaining": 6
+          },
+          {
+            "kind": "S",
+            "x": 3,
+            "y": 3,
+            "remaining": 4
+          }
+        ],
+        "buildings": [],
+        "ended": false,
+        "won": false,
+        "ledger": []
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "cardinal-movement-and-camp",
+      "expected": {
+        "x": 2,
+        "y": 2,
+        "actions": 6
+      },
+      "actual": {
+        "x": 2,
+        "y": 2,
+        "actions": 6
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "bounds-west-north",
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "actions": 4
+      },
+      "actual": {
+        "x": 0,
+        "y": 0,
+        "actions": 4
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "bounds-east-south",
+      "expected": {
+        "x": 6,
+        "y": 4,
+        "actions": 2
+      },
+      "actual": {
+        "x": 6,
+        "y": 4,
+        "actions": 2
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "reject-diagonal-long-zero-and-node-obstacles",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R2",
+      "id": "gather-requires-neighbor",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R2",
+      "id": "gather-fiber-exhaustion",
+      "expected": {
+        "F": 8,
+        "S": 1,
+        "Fnode": 0,
+        "actions": 4
+      },
+      "actual": {
+        "F": 8,
+        "S": 1,
+        "Fnode": 0,
+        "actions": 4
+      },
+      "pass": true
+    },
+    {
+      "rule": "R2",
+      "id": "gather-stone-exhaustion",
+      "expected": {
+        "F": 2,
+        "S": 5,
+        "Snode": 0,
+        "actions": 5
+      },
+      "actual": {
+        "F": 2,
+        "S": 5,
+        "Snode": 0,
+        "actions": 5
+      },
+      "pass": true
+    },
+    {
+      "rule": "R2",
+      "id": "minimum-remaining-one-synthetic-valid-shaped-boundary",
+      "expected": {
+        "F": 8,
+        "remaining": 0,
+        "actions": 7
+      },
+      "actual": {
+        "F": 8,
+        "remaining": 0,
+        "actions": 7
+      },
+      "pass": true
+    },
+    {
+      "rule": "R2",
+      "id": "node-remains-blocking-even-empty",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "build-dew-deducts-exact-recipe",
+      "expected": {
+        "F": 0,
+        "S": 0,
+        "actions": 7,
+        "buildings": 1
+      },
+      "actual": {
+        "F": 0,
+        "S": 0,
+        "actions": 7,
+        "buildings": 1
+      },
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "reject-insufficient-or-invalid-build",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "blocks-building-and-no-overlap",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "dismantle-once-full-refund",
+      "expected": {
+        "F": 2,
+        "S": 1,
+        "actions": 6,
+        "buildings": 0
+      },
+      "actual": {
+        "F": 2,
+        "S": 1,
+        "actions": 6,
+        "buildings": 0
+      },
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "dismantle-nonadjacent-rejected",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R3",
+      "id": "each-material-conserved-through-build-gather-demolition",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R4",
+      "id": "exact-eight-actions-no-auto-night",
+      "expected": {
+        "day": 1,
+        "actions": 0,
+        "vitality": 8,
+        "ledger": 0
+      },
+      "actual": {
+        "day": 1,
+        "actions": 0,
+        "vitality": 8,
+        "ledger": 0
+      },
+      "pass": true
+    },
+    {
+      "rule": "R4",
+      "id": "manual-end-free-next-day-resets-quota",
+      "expected": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "actual": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "pass": true
+    },
+    {
+      "rule": "R4",
+      "id": "early-end-with-unused-actions",
+      "expected": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "actual": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "pass": true
+    },
+    {
+      "rule": "R4",
+      "id": "all-malformed-actions-identity",
+      "expected": {
+        "rejected": 15
+      },
+      "actual": {
+        "rejected": 15
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "promised-day1-before-and-after-night",
+      "expected": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 2,
+          "Snode": 2,
+          "actions": 1
+        },
+        "after": {
+          "day": 2,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          }
+        }
+      },
+      "actual": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 2,
+          "Snode": 2,
+          "actions": 1
+        },
+        "after": {
+          "day": 2,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "promised-day2-before-and-after-night",
+      "expected": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 0,
+          "Snode": 0,
+          "actions": 3
+        },
+        "after": {
+          "day": 3,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        }
+      },
+      "actual": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 0,
+          "Snode": 0,
+          "actions": 3
+        },
+        "after": {
+          "day": 3,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "promised-full-three-night-victory",
+      "expected": {
+        "day": 3,
+        "vitality": 7,
+        "actions": 8,
+        "ended": true,
+        "won": true,
+        "F": 1,
+        "S": 0,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          },
+          {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          },
+          {
+            "day": 3,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        ]
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 7,
+        "actions": 8,
+        "ended": true,
+        "won": true,
+        "F": 1,
+        "S": 0,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          },
+          {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          },
+          {
+            "day": 3,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "no-buildings-two-nights-death",
+      "expected": {
+        "day": 2,
+        "vitality": 0,
+        "actions": 8,
+        "ended": true,
+        "won": false,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 2,
+            "damage": 5,
+            "afterDamage": 0,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 0
+          }
+        ]
+      },
+      "actual": {
+        "day": 2,
+        "vitality": 0,
+        "actions": 8,
+        "ended": true,
+        "won": false,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 2,
+            "damage": 5,
+            "afterDamage": 0,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 0
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "weather-protection-is-camp-neighbor-not-player-location",
+      "expected": {
+        "day": 3,
+        "vitality": 2,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 2,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 2
+          }
+        ]
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 2,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 2,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 2
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "distant-shelter-does-not-protect-camp-rain",
+      "expected": {
+        "vitality": 0,
+        "won": false,
+        "ledger": {
+          "day": 2,
+          "before": 5,
+          "baseDamage": 3,
+          "weatherExtra": 2,
+          "damage": 5,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "actual": {
+        "vitality": 0,
+        "won": false,
+        "ledger": {
+          "day": 2,
+          "before": 5,
+          "baseDamage": 3,
+          "weatherExtra": 2,
+          "damage": 5,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "dry-extra-kills-before-plant-heal",
+      "expected": {
+        "day": 3,
+        "vitality": 0,
+        "ended": true,
+        "ledger": {
+          "day": 3,
+          "before": 4,
+          "baseDamage": 3,
+          "weatherExtra": 3,
+          "damage": 6,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 0,
+        "ended": true,
+        "ledger": {
+          "day": 3,
+          "before": 4,
+          "baseDamage": 3,
+          "weatherExtra": 3,
+          "damage": 6,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "two-dew-cups-not-stacked",
+      "expected": {
+        "vitality": 7,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 2,
+          "plantHeal": 0,
+          "afterHeal": 7
+        }
+      },
+      "actual": {
+        "vitality": 7,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 2,
+          "plantHeal": 0,
+          "afterHeal": 7
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "two-planters-not-stacked",
+      "expected": {
+        "vitality": 6,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 0,
+          "plantHeal": 1,
+          "afterHeal": 6
+        }
+      },
+      "actual": {
+        "vitality": 6,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 0,
+          "plantHeal": 1,
+          "afterHeal": 6
+        }
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "healing-order-and-cap-alternative-valid-route",
+      "expected": {
+        "day": 3,
+        "vitality": 8,
+        "won": true,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 2,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 3,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          }
+        ]
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 8,
+        "won": true,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 2,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 3,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "survive-three-nights-but-missing-shelter-loses",
+      "expected": {
+        "day": 3,
+        "vitality": 6,
+        "ended": true,
+        "won": false
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 6,
+        "ended": true,
+        "won": false
+      },
+      "pass": true
+    },
+    {
+      "rule": "R5",
+      "id": "victory-does-not-require-player-at-camp",
+      "expected": {
+        "day": 3,
+        "vitality": 4,
+        "won": true,
+        "actions": 7
+      },
+      "actual": {
+        "day": 3,
+        "vitality": 4,
+        "won": true,
+        "actions": 7
+      },
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "terminal-lock-loss-and-win",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "restart-active-loss-and-win",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "freeze-input-fork-determinism",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "null-or-nonstate-does-not-crash",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "long-fixed-mixed-conservation",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R7",
+      "id": "CommonJS",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R7",
+      "id": "browser-global-module-not-rendered-ui",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "limits": "Real browser R7 UI/role/pack separately; synthetic odd remainder test explicitly labeled; not official acceptance."
+}

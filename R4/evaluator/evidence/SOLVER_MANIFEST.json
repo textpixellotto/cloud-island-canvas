@@ -1,0 +1,36 @@
+{
+  "schema": "cloud-island-delivery-15394-v1",
+  "role": "solver",
+  "files": [
+    {
+      "path": "RUN.md",
+      "bytes": 2067,
+      "sha256": "104e9280e40e92fca47856b8e0d7cf0d357c44eb9370bffab222d5d9748d3c73"
+    },
+    {
+      "path": "brief.md",
+      "bytes": 6955,
+      "sha256": "fb507474c22b7f63536ec4558e423e89b86a8778509cb99d8f3d71f1fff4bad8"
+    },
+    {
+      "path": "starter/core.js",
+      "bytes": 1129,
+      "sha256": "e27625418def8cab7e596ec0511125cbfe5952ed2479ebad061441e7e71a60e2"
+    },
+    {
+      "path": "starter/index.html",
+      "bytes": 5461,
+      "sha256": "7c4ef67e6ded9ccbc7d61767752dfabb325f03b0eff5436d58be28832affd130"
+    },
+    {
+      "path": "starter/style.css",
+      "bytes": 16164,
+      "sha256": "b87e9a5e1952ba8af68a6e28dd2f40f0655df778dfb44ea079c77a16d9bd2b38"
+    },
+    {
+      "path": "starter/ui.js",
+      "bytes": 29881,
+      "sha256": "58f39b09a4e36762fe2edd0197fead49362559edb03b8dd01d275c9414c47a2c"
+    }
+  ]
+}

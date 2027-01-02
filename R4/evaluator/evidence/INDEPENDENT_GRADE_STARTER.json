@@ -1,0 +1,692 @@
+{
+  "schema": "15394-independent-logic-v1",
+  "target": "starter/core.js",
+  "node": "v24.24.0",
+  "sourceSha256": "e27625418def8cab7e596ec0511125cbfe5952ed2479ebad061441e7e71a60e2",
+  "summary": {
+    "total": 40,
+    "passed": 3,
+    "failed": 37
+  },
+  "rules": {
+    "R1": {
+      "passed": 1,
+      "failed": 5,
+      "total": 6
+    },
+    "R2": {
+      "passed": 0,
+      "failed": 5,
+      "total": 5
+    },
+    "R3": {
+      "passed": 0,
+      "failed": 6,
+      "total": 6
+    },
+    "R4": {
+      "passed": 0,
+      "failed": 4,
+      "total": 4
+    },
+    "R5": {
+      "passed": 0,
+      "failed": 12,
+      "total": 12
+    },
+    "R6": {
+      "passed": 1,
+      "failed": 4,
+      "total": 5
+    },
+    "R7": {
+      "passed": 1,
+      "failed": 1,
+      "total": 2
+    }
+  },
+  "cases": [
+    {
+      "rule": "R1",
+      "id": "public-spec",
+      "expected": {
+        "width": 7,
+        "height": 5,
+        "camp": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "max": 8,
+        "quota": 8,
+        "days": 3
+      },
+      "actual": {
+        "width": 7,
+        "height": 5,
+        "camp": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "max": 8,
+        "quota": 8,
+        "days": 3
+      },
+      "pass": true
+    },
+    {
+      "rule": "R1",
+      "id": "initial-state-and-fresh-independence",
+      "expected": {
+        "day": 1,
+        "player": {
+          "x": 2,
+          "y": 2
+        },
+        "stock": {
+          "F": 2,
+          "S": 1
+        },
+        "vitality": 8,
+        "actions": 8,
+        "nodes": [
+          {
+            "kind": "F",
+            "x": 3,
+            "y": 1,
+            "remaining": 6
+          },
+          {
+            "kind": "S",
+            "x": 3,
+            "y": 3,
+            "remaining": 4
+          }
+        ],
+        "buildings": [],
+        "ended": false,
+        "won": false,
+        "ledger": []
+      },
+      "pass": false,
+      "error": "Expected \"actual\" to be strictly unequal to: null"
+    },
+    {
+      "rule": "R1",
+      "id": "cardinal-movement-and-camp",
+      "expected": {
+        "x": 2,
+        "y": 2,
+        "actions": 6
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R1",
+      "id": "bounds-west-north",
+      "expected": {
+        "x": 0,
+        "y": 0,
+        "actions": 4
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R1",
+      "id": "bounds-east-south",
+      "expected": {
+        "x": 6,
+        "y": 4,
+        "actions": 2
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R1",
+      "id": "reject-diagonal-long-zero-and-node-obstacles",
+      "expected": true,
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'stock')"
+    },
+    {
+      "rule": "R2",
+      "id": "gather-requires-neighbor",
+      "expected": true,
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'stock')"
+    },
+    {
+      "rule": "R2",
+      "id": "gather-fiber-exhaustion",
+      "expected": {
+        "F": 8,
+        "S": 1,
+        "Fnode": 0,
+        "actions": 4
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R2",
+      "id": "gather-stone-exhaustion",
+      "expected": {
+        "F": 2,
+        "S": 5,
+        "Snode": 0,
+        "actions": 5
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R2",
+      "id": "minimum-remaining-one-synthetic-valid-shaped-boundary",
+      "expected": {
+        "F": 8,
+        "remaining": 0,
+        "actions": 7
+      },
+      "pass": false,
+      "error": "Cannot set properties of null (setting 'player')"
+    },
+    {
+      "rule": "R2",
+      "id": "node-remains-blocking-even-empty",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R3",
+      "id": "build-dew-deducts-exact-recipe",
+      "expected": {
+        "F": 0,
+        "S": 0,
+        "actions": 7,
+        "buildings": 1
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R3",
+      "id": "reject-insufficient-or-invalid-build",
+      "expected": true,
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'stock')"
+    },
+    {
+      "rule": "R3",
+      "id": "blocks-building-and-no-overlap",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R3",
+      "id": "dismantle-once-full-refund",
+      "expected": {
+        "F": 2,
+        "S": 1,
+        "actions": 6,
+        "buildings": 0
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R3",
+      "id": "dismantle-nonadjacent-rejected",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R3",
+      "id": "each-material-conserved-through-build-gather-demolition",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R4",
+      "id": "exact-eight-actions-no-auto-night",
+      "expected": {
+        "day": 1,
+        "actions": 0,
+        "vitality": 8,
+        "ledger": 0
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R4",
+      "id": "manual-end-free-next-day-resets-quota",
+      "expected": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R4",
+      "id": "early-end-with-unused-actions",
+      "expected": {
+        "day": 2,
+        "actions": 8,
+        "vitality": 5
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R4",
+      "id": "all-malformed-actions-identity",
+      "expected": {
+        "rejected": 15
+      },
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'stock')"
+    },
+    {
+      "rule": "R5",
+      "id": "promised-day1-before-and-after-night",
+      "expected": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 2,
+          "Snode": 2,
+          "actions": 1
+        },
+        "after": {
+          "day": 2,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          }
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "promised-day2-before-and-after-night",
+      "expected": {
+        "before": {
+          "F": 1,
+          "S": 0,
+          "Fnode": 0,
+          "Snode": 0,
+          "actions": 3
+        },
+        "after": {
+          "day": 3,
+          "vitality": 7,
+          "actions": 8,
+          "ledger": {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "promised-full-three-night-victory",
+      "expected": {
+        "day": 3,
+        "vitality": 7,
+        "actions": 8,
+        "ended": true,
+        "won": true,
+        "F": 1,
+        "S": 0,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 0,
+            "afterHeal": 7
+          },
+          {
+            "day": 2,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          },
+          {
+            "day": 3,
+            "before": 7,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 4,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 7
+          }
+        ]
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "no-buildings-two-nights-death",
+      "expected": {
+        "day": 2,
+        "vitality": 0,
+        "actions": 8,
+        "ended": true,
+        "won": false,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 2,
+            "damage": 5,
+            "afterDamage": 0,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 0
+          }
+        ]
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "weather-protection-is-camp-neighbor-not-player-location",
+      "expected": {
+        "day": 3,
+        "vitality": 2,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 5
+          },
+          {
+            "day": 2,
+            "before": 5,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 2,
+            "dewHeal": 0,
+            "plantHeal": 0,
+            "afterHeal": 2
+          }
+        ]
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "distant-shelter-does-not-protect-camp-rain",
+      "expected": {
+        "vitality": 0,
+        "won": false,
+        "ledger": {
+          "day": 2,
+          "before": 5,
+          "baseDamage": 3,
+          "weatherExtra": 2,
+          "damage": 5,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "dry-extra-kills-before-plant-heal",
+      "expected": {
+        "day": 3,
+        "vitality": 0,
+        "ended": true,
+        "ledger": {
+          "day": 3,
+          "before": 4,
+          "baseDamage": 3,
+          "weatherExtra": 3,
+          "damage": 6,
+          "afterDamage": 0,
+          "dewHeal": 0,
+          "plantHeal": 0,
+          "afterHeal": 0
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "two-dew-cups-not-stacked",
+      "expected": {
+        "vitality": 7,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 2,
+          "plantHeal": 0,
+          "afterHeal": 7
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "two-planters-not-stacked",
+      "expected": {
+        "vitality": 6,
+        "ledger": {
+          "day": 1,
+          "before": 8,
+          "baseDamage": 3,
+          "weatherExtra": 0,
+          "damage": 3,
+          "afterDamage": 5,
+          "dewHeal": 0,
+          "plantHeal": 1,
+          "afterHeal": 6
+        }
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "healing-order-and-cap-alternative-valid-route",
+      "expected": {
+        "day": 3,
+        "vitality": 8,
+        "won": true,
+        "ledger": [
+          {
+            "day": 1,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 2,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          },
+          {
+            "day": 3,
+            "before": 8,
+            "baseDamage": 3,
+            "weatherExtra": 0,
+            "damage": 3,
+            "afterDamage": 5,
+            "dewHeal": 2,
+            "plantHeal": 1,
+            "afterHeal": 8
+          }
+        ]
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "survive-three-nights-but-missing-shelter-loses",
+      "expected": {
+        "day": 3,
+        "vitality": 6,
+        "ended": true,
+        "won": false
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R5",
+      "id": "victory-does-not-require-player-at-camp",
+      "expected": {
+        "day": 3,
+        "vitality": 4,
+        "won": true,
+        "actions": 7
+      },
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R6",
+      "id": "terminal-lock-loss-and-win",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R6",
+      "id": "restart-active-loss-and-win",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R6",
+      "id": "freeze-input-fork-determinism",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    },
+    {
+      "rule": "R6",
+      "id": "null-or-nonstate-does-not-crash",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R6",
+      "id": "long-fixed-mixed-conservation",
+      "expected": true,
+      "pass": false,
+      "error": "Cannot read properties of null (reading 'stock')"
+    },
+    {
+      "rule": "R7",
+      "id": "CommonJS",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "rule": "R7",
+      "id": "browser-global-module-not-rendered-ui",
+      "expected": true,
+      "pass": false,
+      "error": "legal transition did not create new state"
+    }
+  ],
+  "limits": "Real browser R7 UI/role/pack separately; synthetic odd remainder test explicitly labeled; not official acceptance."
+}
